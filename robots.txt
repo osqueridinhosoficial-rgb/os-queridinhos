@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://osqueridinhosoficial-rgb.github.io/os-queridinhos/sitemap.xml
