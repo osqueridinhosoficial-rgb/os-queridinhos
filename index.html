@@ -3,43 +3,173 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Os Queridinhos — Casa, Cozinha e Organização</title>
-  <meta name="description" content="Dicas práticas, organização e achadinhos de casa e cozinha. Acompanhe o canal oficial Os Queridinhos no YouTube e Instagram.">
+  <title>Os Queridinhos — Achadinhos de Casa &amp; Cozinha</title>
+  <meta name="description" content="Busque pelo código do vídeo (#001 a #037) e acesse o link direto dos achadinhos de casa e cozinha do canal Os Queridinhos.">
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #111317; color: #f3f4f6; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
-    .card { background: #1b1f26; border-radius: 16px; padding: 28px; border: 1px solid #2c3340; }
-    h1 { margin-top: 0; font-size: 1.8rem; }
-    .btns { display: flex; gap: 12px; flex-wrap: wrap; margin: 22px 0; }
-    .btn { flex: 1; min-width: 200px; text-align: center; padding: 14px 18px; border-radius: 10px; text-decoration: none; font-weight: 700; color: #fff; }
+    :root { --bg: #0f1115; --card: #181c23; --card-hi: #1f2633; --border: #2a313d; --text: #f3f4f6; --muted: #9ca3af; --accent: #2563eb; --buy: #16a34a; --buy-hover: #15803d; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); max-width: 780px; margin: 24px auto; padding: 0 16px 40px; line-height: 1.5; }
+    .header { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 18px; }
+    h1 { margin: 0 0 6px; font-size: 1.55rem; }
+    .sub { margin: 0 0 16px; color: var(--muted); font-size: 0.95rem; }
+    .social-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .s-btn { flex: 1; min-width: 150px; text-align: center; padding: 10px 14px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.9rem; color: #fff; }
     .yt { background: #dc2626; }
     .ig { background: #c026d3; }
-    .tag { display: inline-block; background: #2563eb; color: #fff; font-size: 0.78rem; font-weight: 700; padding: 1px 7px; border-radius: 6px; margin-right: 4px; }
-    ul { padding-left: 20px; }
-    li { margin-bottom: 10px; }
-    a { color: #93c5fd; }
+    .search-box { position: sticky; top: 10px; z-index: 10; background: var(--card); border: 1px solid #3b4557; border-radius: 14px; padding: 12px; margin-bottom: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
+    .search-row { display: flex; gap: 8px; }
+    #busca { flex: 1; background: #0f1115; border: 1px solid #374151; color: #fff; padding: 12px 14px; border-radius: 10px; font-size: 1rem; outline: none; }
+    #busca:focus { border-color: #60a5fa; }
+    #btnLimpar { background: #2d3545; color: #e5e7eb; border: none; border-radius: 10px; padding: 0 14px; font-weight: 600; cursor: pointer; display: none; }
+    .status-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+    .ver-todos { background: none; border: none; color: #60a5fa; font-weight: 600; cursor: pointer; padding: 0; text-decoration: underline; display: none; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 600px) { .grid { grid-template-columns: 1fr 1fr; } }
+    .prod-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.15s, transform 0.15s; }
+    .prod-card.destaque { border: 2px solid #22c55e; background: var(--card-hi); }
+    .prod-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .badge-cod { background: var(--accent); color: #fff; font-weight: 800; font-size: 0.85rem; padding: 2px 9px; border-radius: 7px; }
+    .badge-loja { font-size: 0.78rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: #262c36; color: #d1d5db; }
+    .badge-loja.amz { color: #fbbf24; }
+    .badge-loja.ml { color: #fde047; }
+    .prod-title { margin: 0 0 14px; font-size: 1rem; font-weight: 600; color: #f9fafb; }
+    .prod-actions { display: flex; gap: 8px; align-items: center; }
+    .btn-comprar { flex: 1; text-align: center; background: var(--buy); color: #fff; text-decoration: none; font-weight: 700; font-size: 0.9rem; padding: 10px 12px; border-radius: 9px; }
+    .btn-comprar:hover { background: var(--buy-hover); }
+    .btn-guia { background: #262d3a; color: #93c5fd; text-decoration: none; font-size: 0.82rem; font-weight: 600; padding: 10px 10px; border-radius: 9px; white-space: nowrap; }
+    .guias-sec { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-top: 26px; }
+    .guias-sec h2 { margin-top: 0; font-size: 1.15rem; }
+    .guias-sec ul { padding-left: 18px; margin-bottom: 0; }
+    .guias-sec li { margin-bottom: 8px; font-size: 0.92rem; }
+    .guias-sec a { color: #93c5fd; }
+    .tag { display: inline-block; background: #2563eb; color: #fff; font-size: 0.75rem; font-weight: 700; padding: 1px 6px; border-radius: 5px; margin-right: 4px; }
+    footer { margin-top: 24px; text-align: center; font-size: 0.78rem; color: var(--muted); }
   </style>
 </head>
 <body>
-  <div class="card">
+  <div class="header">
     <h1>Os Queridinhos — Casa &amp; Cozinha</h1>
-    <p>Guias práticos de organização e achadinhos úteis para facilitar a rotina em casa. Procure pelo código do produto no nosso canal para acessar o link direto.</p>
-    <div class="btns">
-      <a class="btn yt" href="https://www.youtube.com/@OsQueridinhosCasaCozinha" target="_blank" rel="noopener">Assistir no YouTube</a>
-      <a class="btn ig" href="https://www.instagram.com/osqueridinhoscasa/" target="_blank" rel="noopener">Seguir no Instagram</a>
+    <p class="sub">Digite o código do vídeo (ex: <strong>017</strong>) ou o nome do produto para abrir o link oficial direto.</p>
+    <div class="social-row">
+      <a class="s-btn yt" href="https://www.youtube.com/@OsQueridinhosCasaCozinha" target="_blank" rel="noopener">Assistir no YouTube</a>
+      <a class="s-btn ig" href="https://www.instagram.com/osqueridinhoscasa/" target="_blank" rel="noopener">Seguir no Instagram</a>
     </div>
-    <h2>Guias e Achadinhos Publicados</h2>
-    <ul>
-      <li><span class="tag">#017</span> <a href="https://telegra.ph/Como-adaptar-sua-cozinha-pequena-com-um-fogão-indução-compacto-ideal-12-11" target="_blank" rel="noopener">Como adaptar sua cozinha pequena com um fogão indução compacto ideal</a> <small>(2026-12-11)</small></li>
-<li><a href="https://telegra.ph/Transforme-sua-lavanderia-pequena-em-um-espaço-de-organização-e-calma-12-11" target="_blank" rel="noopener">Transforme sua lavanderia pequena em um espaço de organização e calma</a> <small>(2026-12-11)</small></li>
-<li><a href="https://telegra.ph/Como-manter-a-bancada-da-cozinha-livre-de-bagunça-após-cozinhar-12-11" target="_blank" rel="noopener">Como manter a bancada da cozinha livre de bagunça após cozinhar</a> <small>(2026-12-11)</small></li>
-<li><a href="https://telegra.ph/Organize-suas-tampas-sem-empilhar-tudo-e-guarde-espaço-na-cozinha-12-11" target="_blank" rel="noopener">Organize suas tampas sem empilhar tudo e guarde espaço na cozinha</a> <small>(2026-12-11)</small></li>
-<li><a href="https://telegra.ph/Como-escolher-organizadores-multiuso-para-banheiro-e-área-de-serviço-12-11" target="_blank" rel="noopener">Como escolher organizadores multiuso para banheiro e área de serviço</a> <small>(2026-12-11)</small></li>
-<li><a href="https://telegra.ph/Pequenas-mudanças-para-uma-casa-mais-leve-e-organizada-12-11" target="_blank" rel="noopener">Pequenas mudanças para uma casa mais leve e organizada</a> <small>(2026-12-11)</small></li>
-<li><a href="https://telegra.ph/Utensílios-que-salvam-seu-tempo-na-cozinha-e-deixam-tudo-mais-leve-12-11" target="_blank" rel="noopener">Utensílios que salvam seu tempo na cozinha e deixam tudo mais leve</a> <small>(2026-12-11)</small></li>
-<li><a href="https://telegra.ph/Pia-Pequena-Cozinha-Grande-Dicas-de-Organização-Prática-12-11" target="_blank" rel="noopener">Pia Pequena, Cozinha Grande: Dicas de Organização Prática</a> <small>(2026-12-11)</small></li>
-<li><a href="https://telegra.ph/Como-fazer-sua-panela-antiaderente-durar-anos-na-cozinha-12-11" target="_blank" rel="noopener">Como fazer sua panela antiaderente durar anos na cozinha</a> <small>(2026-12-11)</small></li>
-<li><a href="https://telegra.ph/Escolha-certa-comida-fresca-por-mais-tempo-guia-prático-de-potes-herméticos-12-11" target="_blank" rel="noopener">Escolha certa, comida fresca por mais tempo: guia prático de potes herméticos</a> <small>(2026-12-11)</small></li>
-    </ul>
   </div>
+
+  <div class="search-box">
+    <div class="search-row">
+      <input id="busca" type="search" placeholder="Buscar código (ex: 017) ou nome do item..." autocomplete="off">
+      <button id="btnLimpar" type="button">Limpar</button>
+    </div>
+    <div class="status-bar">
+      <span id="contador">Mostrando todos os 37 produtos</span>
+      <button id="verTodos" class="ver-todos" type="button">Mostrar catálogo completo</button>
+    </div>
+  </div>
+
+  <main id="listaProdutos" class="grid">
+    <article class="prod-card" data-cod="037" data-loja="amazon" data-search="#037 037 varal retrátil de parede para apartamento amazon casa e cozinha"><div class="prod-top"><span class="badge-cod">#037</span><span class="badge-loja amz">Amazon</span></div><h3 class="prod-title">Varal Retrátil de Parede para Apartamento</h3><div class="prod-actions"><a class="btn-comprar" href="https://link.amazon/B0bkY8vcH" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Amazon &rarr;</a></div></article>
+<article class="prod-card" data-cod="036" data-loja="amazon" data-search="#036 036 ventilador de coluna slim silencioso para casa e escritório amazon casa e cozinha"><div class="prod-top"><span class="badge-cod">#036</span><span class="badge-loja amz">Amazon</span></div><h3 class="prod-title">Ventilador de Coluna Slim Silencioso para Casa e Escritório</h3><div class="prod-actions"><a class="btn-comprar" href="https://link.amazon/B091F6Zr2" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Amazon &rarr;</a></div></article>
+<article class="prod-card" data-cod="035" data-loja="amazon" data-search="#035 035 stanley copo quencher cream 1.18l amazon casa e cozinha"><div class="prod-top"><span class="badge-cod">#035</span><span class="badge-loja amz">Amazon</span></div><h3 class="prod-title">Stanley Copo Quencher Cream 1.18L</h3><div class="prod-actions"><a class="btn-comprar" href="https://link.amazon/B09Y9rXgk" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Amazon &rarr;</a></div></article>
+<article class="prod-card" data-cod="034" data-loja="mercado livre" data-search="#034 034 mop giratório profissional com cesto inox e base de enxágue automático mercado livre casa e cozinha"><div class="prod-top"><span class="badge-cod">#034</span><span class="badge-loja ml">Mercado Livre</span></div><h3 class="prod-title">Mop Giratório Profissional com Cesto Inox e Base de Enxágue Automático</h3><div class="prod-actions"><a class="btn-comprar" href="https://meli.la/2rZh53z" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Mercado Livre &rarr;</a></div></article>
+<article class="prod-card" data-cod="033" data-loja="mercado livre" data-search="#033 033 jogo de panelas antiaderente 7 camadas 10 peças kit cozinha casa nova com tampas de vidro, caçarolas, frigideiras fundas, fervedor leiteira e utensílios conjunto compacto dia a dia preto e bege mercado livre cozinha"><div class="prod-top"><span class="badge-cod">#033</span><span class="badge-loja ml">Mercado Livre</span></div><h3 class="prod-title">Jogo de Panelas Antiaderente 7 Camadas 10 Peças Kit Cozinha Casa Nova com Tampas de Vidro, Caçarolas, Frigideiras Fundas, Fervedor Leiteira e Utensílios Conjunto Compacto Dia a Dia Preto e Bege</h3><div class="prod-actions"><a class="btn-comprar" href="https://meli.la/1poAaKx" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Mercado Livre &rarr;</a></div></article>
+<article class="prod-card" data-cod="032" data-loja="mercado livre" data-search="#032 032 balcão ilha cozinha gourmet grafite bancada multiuso natal - trio casa mercado livre cozinha"><div class="prod-top"><span class="badge-cod">#032</span><span class="badge-loja ml">Mercado Livre</span></div><h3 class="prod-title">Balcão Ilha Cozinha Gourmet Grafite Bancada Multiuso Natal - Trio Casa</h3><div class="prod-actions"><a class="btn-comprar" href="https://meli.la/1eaAX3H" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Mercado Livre &rarr;</a></div></article>
+<article class="prod-card" data-cod="031" data-loja="mercado livre" data-search="#031 031 panela elétrica compacta com função fervura e cozimento (tipo mini pressure) mercado livre casa e cozinha"><div class="prod-top"><span class="badge-cod">#031</span><span class="badge-loja ml">Mercado Livre</span></div><h3 class="prod-title">Panela Elétrica Compacta com Função Fervura e Cozimento (Tipo Mini Pressure)</h3><div class="prod-actions"><a class="btn-comprar" href="https://meli.la/1DbQ5F4" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Mercado Livre &rarr;</a></div></article>
+<article class="prod-card" data-cod="030" data-loja="mercado livre" data-search="#030 030 organizador giratório de temperos com potes acrílicos e tampa hermética mercado livre casa e cozinha"><div class="prod-top"><span class="badge-cod">#030</span><span class="badge-loja ml">Mercado Livre</span></div><h3 class="prod-title">Organizador Giratório de Temperos com Potes Acrílicos e Tampa Hermética</h3><div class="prod-actions"><a class="btn-comprar" href="https://meli.la/16Mem8L" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Mercado Livre &rarr;</a></div></article>
+<article class="prod-card" data-cod="029" data-loja="mercado livre" data-search="#029 029 purificador de água compacto para geladeira (modelo com carvão ativado) mercado livre casa e cozinha"><div class="prod-top"><span class="badge-cod">#029</span><span class="badge-loja ml">Mercado Livre</span></div><h3 class="prod-title">Purificador de Água Compacto para Geladeira (Modelo com Carvão Ativado)</h3><div class="prod-actions"><a class="btn-comprar" href="https://meli.la/2uotUEh" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Mercado Livre &rarr;</a></div></article>
+<article class="prod-card" data-cod="028" data-loja="mercado livre" data-search="#028 028 suporte organizador universal parede para secador de cabelo mercado livre casa e cozinha"><div class="prod-top"><span class="badge-cod">#028</span><span class="badge-loja ml">Mercado Livre</span></div><h3 class="prod-title">Suporte Organizador Universal Parede Para Secador De Cabelo</h3><div class="prod-actions"><a class="btn-comprar" href="https://meli.la/2Bi2BRp" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Mercado Livre &rarr;</a></div></article>
+<article class="prod-card" data-cod="027" data-loja="mercado livre" data-search="#027 027 organizador de armário deslizante para mantimentos (kit completo) mercado livre casa e cozinha"><div class="prod-top"><span class="badge-cod">#027</span><span class="badge-loja ml">Mercado Livre</span></div><h3 class="prod-title">Organizador de Armário Deslizante para Mantimentos (Kit Completo)</h3><div class="prod-actions"><a class="btn-comprar" href="https://meli.la/2RdExLt" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Mercado Livre &rarr;</a></div></article>
+<article class="prod-card" data-cod="026" data-loja="mercado livre" data-search="#026 026 mini processador de alimentos elétrico para alho (sem fio) mercado livre casa e cozinha"><div class="prod-top"><span class="badge-cod">#026</span><span class="badge-loja ml">Mercado Livre</span></div><h3 class="prod-title">Mini Processador de Alimentos Elétrico para Alho (Sem Fio)</h3><div class="prod-actions"><a class="btn-comprar" href="https://meli.la/2Vg1a6L" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Mercado Livre &rarr;</a></div></article>
+<article class="prod-card" data-cod="025" data-loja="mercado livre" data-search="#025 025 suporte vassoura rodo mop inox parede organizador 9 lugares mercado livre casa e cozinha"><div class="prod-top"><span class="badge-cod">#025</span><span class="badge-loja ml">Mercado Livre</span></div><h3 class="prod-title">Suporte Vassoura Rodo Mop Inox Parede Organizador 9 Lugares</h3><div class="prod-actions"><a class="btn-comprar" href="https://meli.la/2Wy8Hiz" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Mercado Livre &rarr;</a></div></article>
+<article class="prod-card" data-cod="024" data-loja="mercado livre" data-search="#024 024 lixeira automática sensor inox polido com tampa quadrada e fechamento soft close mercado livre casa e cozinha"><div class="prod-top"><span class="badge-cod">#024</span><span class="badge-loja ml">Mercado Livre</span></div><h3 class="prod-title">Lixeira Automática Sensor Inox Polido com Tampa Quadrada e Fechamento Soft Close</h3><div class="prod-actions"><a class="btn-comprar" href="https://meli.la/2pEMHmF" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Mercado Livre &rarr;</a></div></article>
+<article class="prod-card" data-cod="023" data-loja="amazon" data-search="#023 023 sanduicheira grill antiaderente compacta (modelos de marca nacional ou importados genéricos) amazon casa e cozinha"><div class="prod-top"><span class="badge-cod">#023</span><span class="badge-loja amz">Amazon</span></div><h3 class="prod-title">Sanduicheira Grill Antiaderente Compacta (Modelos de Marca Nacional ou Importados Genéricos)</h3><div class="prod-actions"><a class="btn-comprar" href="https://link.amazon/B03RE6bQ2" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Amazon &rarr;</a></div></article>
+<article class="prod-card" data-cod="022" data-loja="amazon" data-search="#022 022 balança digital de cozinha profissional com alta precisão (1g a 5kg) amazon casa e cozinha"><div class="prod-top"><span class="badge-cod">#022</span><span class="badge-loja amz">Amazon</span></div><h3 class="prod-title">Balança Digital de Cozinha Profissional com Alta Precisão (1g a 5kg)</h3><div class="prod-actions"><a class="btn-comprar" href="https://link.amazon/B0a8Npyko" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Amazon &rarr;</a></div></article>
+<article class="prod-card" data-cod="021" data-loja="amazon" data-search="#021 021 lava louças compacta brastemp blf08bs (220v/127v) amazon casa e cozinha"><div class="prod-top"><span class="badge-cod">#021</span><span class="badge-loja amz">Amazon</span></div><h3 class="prod-title">Lava Louças Compacta Brastemp BLF08BS (220V/127V)</h3><div class="prod-actions"><a class="btn-comprar" href="https://link.amazon/B0hkSvaQ6" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Amazon &rarr;</a></div></article>
+<article class="prod-card" data-cod="020" data-loja="amazon" data-search="#020 020 suporte para pia de cozinha cisily, com compartimento para escova e bandeja de drenagem automática em aço inoxidável; organizador resistente à ferrugem para esponja e dispensador de detergente amazon casa e cozinha"><div class="prod-top"><span class="badge-cod">#020</span><span class="badge-loja amz">Amazon</span></div><h3 class="prod-title">Suporte para pia de cozinha Cisily, com compartimento para escova e bandeja de drenagem automática em aço inoxidável; organizador resistente à ferrugem para esponja e dispensador de detergente</h3><div class="prod-actions"><a class="btn-comprar" href="https://link.amazon/B0ivQhyQx" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Amazon &rarr;</a></div></article>
+<article class="prod-card" data-cod="019" data-loja="mercado livre" data-search="#019 019 cafeteira tres automática lov vermelha vermelho mercado livre casa e cozinha"><div class="prod-top"><span class="badge-cod">#019</span><span class="badge-loja ml">Mercado Livre</span></div><h3 class="prod-title">Cafeteira Tres Automática Lov Vermelha Vermelho</h3><div class="prod-actions"><a class="btn-comprar" href="https://meli.la/32ERrPN" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Mercado Livre &rarr;</a></div></article>
+<article class="prod-card" data-cod="018" data-loja="mercado livre" data-search="#018 018 robô aspirador de pó kärcher rcv 2 com navegação e controle remoto – bivolt. mercado livre casa e cozinha"><div class="prod-top"><span class="badge-cod">#018</span><span class="badge-loja ml">Mercado Livre</span></div><h3 class="prod-title">Robô Aspirador de Pó Kärcher RCV 2 com Navegação e Controle Remoto – Bivolt.</h3><div class="prod-actions"><a class="btn-comprar" href="https://meli.la/21g1UWL" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Mercado Livre &rarr;</a></div></article>
+<article class="prod-card" data-cod="017" data-loja="mercado livre" data-search="#017 017 fogão elétrico de superfície indução compacto para cozinha pequena mercado livre casa e cozinha"><div class="prod-top"><span class="badge-cod">#017</span><span class="badge-loja ml">Mercado Livre</span></div><h3 class="prod-title">Fogão Elétrico de Superfície Indução Compacto para Cozinha Pequena</h3><div class="prod-actions"><a class="btn-comprar" href="https://meli.la/2d1u4wN" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Mercado Livre &rarr;</a><a class="btn-guia" href="https://telegra.ph/Como-adaptar-sua-cozinha-pequena-com-um-fogão-indução-compacto-ideal-12-11" target="_blank" rel="noopener">Ler guia</a></div></article>
+<article class="prod-card" data-cod="016" data-loja="mercado livre" data-search="#016 016 kit 2 forma molde para oniguiri bolinho de arroz sushi japão mercado livre bancada da cozinha"><div class="prod-top"><span class="badge-cod">#016</span><span class="badge-loja ml">Mercado Livre</span></div><h3 class="prod-title">Kit 2 Forma Molde Para Oniguiri Bolinho De Arroz Sushi Japão</h3><div class="prod-actions"><a class="btn-comprar" href="https://meli.la/1fMEe2Y" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Mercado Livre &rarr;</a></div></article>
+<article class="prod-card" data-cod="015" data-loja="mercado livre" data-search="#015 015 travessa assadeira com tampa de vidro para ceia de natal mercado livre casa e cozinha"><div class="prod-top"><span class="badge-cod">#015</span><span class="badge-loja ml">Mercado Livre</span></div><h3 class="prod-title">Travessa Assadeira Com Tampa De Vidro Para Ceia De Natal</h3><div class="prod-actions"><a class="btn-comprar" href="https://meli.la/15NgPdP" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Mercado Livre &rarr;</a></div></article>
+<article class="prod-card" data-cod="014" data-loja="mercado livre" data-search="#014 014 capa para porta retangular decoração de natal mercado livre portas"><div class="prod-top"><span class="badge-cod">#014</span><span class="badge-loja ml">Mercado Livre</span></div><h3 class="prod-title">Capa Para Porta Retangular Decoração De Natal</h3><div class="prod-actions"><a class="btn-comprar" href="https://meli.la/143gjcb" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Mercado Livre &rarr;</a></div></article>
+<article class="prod-card" data-cod="013" data-loja="amazon" data-search="#013 013 liquidificador 1400 full oster preto 3,2l - 127v amazon cozinha"><div class="prod-top"><span class="badge-cod">#013</span><span class="badge-loja amz">Amazon</span></div><h3 class="prod-title">Liquidificador 1400 Full Oster Preto 3,2L - 127V</h3><div class="prod-actions"><a class="btn-comprar" href="https://link.amazon/B0fsO98pv" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Amazon &rarr;</a></div></article>
+<article class="prod-card" data-cod="012" data-loja="mercado livre" data-search="#012 012 kit de utensílios em bambu com prensador de arroz mercado livre casa e cozinha"><div class="prod-top"><span class="badge-cod">#012</span><span class="badge-loja ml">Mercado Livre</span></div><h3 class="prod-title">Kit de Utensílios em Bambu com Prensador de Arroz</h3><div class="prod-actions"><a class="btn-comprar" href="https://meli.la/2xQzkyX" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Mercado Livre &rarr;</a></div></article>
+<article class="prod-card" data-cod="011" data-loja="mercado livre" data-search="#011 011 airfryer (fritadeira sem óleo) mercado livre casa e cozinha"><div class="prod-top"><span class="badge-cod">#011</span><span class="badge-loja ml">Mercado Livre</span></div><h3 class="prod-title">Airfryer (Fritadeira sem Óleo)</h3><div class="prod-actions"><a class="btn-comprar" href="https://meli.la/1NRmGFY" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Mercado Livre &rarr;</a></div></article>
+<article class="prod-card" data-cod="010" data-loja="mercado livre" data-search="#010 010 raquete elétrica mata mosquito mosca pernilongo dengue insetos bateria recarregavel bivolt - crowley mercado livre quarto, sala, varanda, cozinha, toda a casa"><div class="prod-top"><span class="badge-cod">#010</span><span class="badge-loja ml">Mercado Livre</span></div><h3 class="prod-title">Raquete Elétrica Mata Mosquito Mosca Pernilongo Dengue Insetos Bateria Recarregavel Bivolt - Crowley</h3><div class="prod-actions"><a class="btn-comprar" href="https://meli.la/2ce7VLX" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Mercado Livre &rarr;</a></div></article>
+<article class="prod-card" data-cod="009" data-loja="amazon" data-search="#009 009 luminária de led magnética, barra spot lâmpada recarregável,sem fio usb - ilumina qualquer ambiente,escritório quarto cozinha sala banheiro - ajustável em 3 cores branco quente, neutro e frio. amazon armário, guarda-roupa e ambientes internos"><div class="prod-top"><span class="badge-cod">#009</span><span class="badge-loja amz">Amazon</span></div><h3 class="prod-title">Luminária de LED Magnética, Barra Spot Lâmpada Recarregável,Sem Fio USB - Ilumina Qualquer ambiente,Escritório Quarto Cozinha Sala Banheiro - Ajustável em 3 cores Branco quente, Neutro e Frio.</h3><div class="prod-actions"><a class="btn-comprar" href="https://link.amazon/B07uClHw5" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Amazon &rarr;</a></div></article>
+<article class="prod-card" data-cod="008" data-loja="mercado livre" data-search="#008 008 suporte ajustável móvel com rodinhas freezer geladeira fogão mercado livre chão da cozinha e área de serviço"><div class="prod-top"><span class="badge-cod">#008</span><span class="badge-loja ml">Mercado Livre</span></div><h3 class="prod-title">Suporte Ajustável Móvel Com Rodinhas Freezer Geladeira Fogão</h3><div class="prod-actions"><a class="btn-comprar" href="https://meli.la/1ZrgoD8" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Mercado Livre &rarr;</a></div></article>
+<article class="prod-card" data-cod="007" data-loja="mercado livre" data-search="#007 007 heemli suporte tampa panela gancho ventosa parede cozinha mercado livre casa e cozinha"><div class="prod-top"><span class="badge-cod">#007</span><span class="badge-loja ml">Mercado Livre</span></div><h3 class="prod-title">Heemli Suporte Tampa Panela Gancho Ventosa Parede Cozinha</h3><div class="prod-actions"><a class="btn-comprar" href="https://meli.la/1WKb2E6" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Mercado Livre &rarr;</a></div></article>
+<article class="prod-card" data-cod="006" data-loja="amazon" data-search="#006 006 porta talheres organizador de gaveta expansível 8 compartimentos — bandeja ajustável para talheres, facas e utensílios de cozinha, bpa free, cinza amazon casa e cozinha"><div class="prod-top"><span class="badge-cod">#006</span><span class="badge-loja amz">Amazon</span></div><h3 class="prod-title">Porta Talheres Organizador de Gaveta Expansível 8 Compartimentos — Bandeja Ajustável para Talheres, Facas e Utensílios de Cozinha, BPA Free, Cinza</h3><div class="prod-actions"><a class="btn-comprar" href="https://link.amazon/B00vZ99I4" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Amazon &rarr;</a></div></article>
+<article class="prod-card" data-cod="005" data-loja="mercado livre" data-search="#005 005 escorredor de louças suspenso 85cm preto zelvi para pratos copos talheres organizador pia cozinha com armário em aço mercado livre casa e cozinha"><div class="prod-top"><span class="badge-cod">#005</span><span class="badge-loja ml">Mercado Livre</span></div><h3 class="prod-title">Escorredor de Louças Suspenso 85cm Preto Zelvi para Pratos Copos Talheres Organizador Pia Cozinha com Armário em Aço</h3><div class="prod-actions"><a class="btn-comprar" href="https://meli.la/2bhoP5z" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Mercado Livre &rarr;</a></div></article>
+<article class="prod-card" data-cod="004" data-loja="mercado livre" data-search="#004 004 seladora a vácuo para alimentos automática máquina embaladora portátil profissional doméstica elétrica selar embalar conservar alimentos frescos bivolt seladora à vácuo com 10 saquinhos spaceeye mercado livre casa e cozinha"><div class="prod-top"><span class="badge-cod">#004</span><span class="badge-loja ml">Mercado Livre</span></div><h3 class="prod-title">Seladora a Vácuo Para Alimentos Automática Máquina Embaladora Portátil Profissional Doméstica Elétrica Selar Embalar Conservar Alimentos Frescos Bivolt Seladora à Vácuo Com 10 Saquinhos SpaceEye</h3><div class="prod-actions"><a class="btn-comprar" href="https://meli.la/2N3Xi2s" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Mercado Livre &rarr;</a></div></article>
+<article class="prod-card" data-cod="003" data-loja="mercado livre" data-search="#003 003 kit 10 pote de vidro marmita hermético 640ml freezer fitness vitrex mercado livre casa e cozinha"><div class="prod-top"><span class="badge-cod">#003</span><span class="badge-loja ml">Mercado Livre</span></div><h3 class="prod-title">Kit 10 Pote De Vidro Marmita Hermético 640ml Freezer Fitness Vitrex</h3><div class="prod-actions"><a class="btn-comprar" href="https://meli.la/1Rr3mp5" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Mercado Livre &rarr;</a></div></article>
+<article class="prod-card" data-cod="002" data-loja="amazon" data-search="#002 002 kit de escovas de limpeza multiuso para cozinha, banheiro, rejuntes cantos amazon casa e cozinha"><div class="prod-top"><span class="badge-cod">#002</span><span class="badge-loja amz">Amazon</span></div><h3 class="prod-title">Kit de Escovas de Limpeza Multiuso para Cozinha, Banheiro, Rejuntes Cantos</h3><div class="prod-actions"><a class="btn-comprar" href="https://link.amazon/B0hjy8PrN" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Amazon &rarr;</a></div></article>
+<article class="prod-card" data-cod="001" data-loja="mercado livre" data-search="#001 001 escorredor de louça secador de pratos cozinha metal preto 2 andares porta talher tigela e copos para pia laruno mercado livre casa e cozinha"><div class="prod-top"><span class="badge-cod">#001</span><span class="badge-loja ml">Mercado Livre</span></div><h3 class="prod-title">Escorredor De Louça Secador De Pratos Cozinha Metal Preto 2 Andares Porta Talher Tigela E Copos para Pia LARUNO</h3><div class="prod-actions"><a class="btn-comprar" href="https://meli.la/1QbRuxV" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Mercado Livre &rarr;</a></div></article>
+  </main>
+
+  <section class="guias-sec">
+    <h2>Guias Práticos por Produto</h2>
+    <ul>
+      <li><span class="tag">#017</span> <a href="https://telegra.ph/Como-adaptar-sua-cozinha-pequena-com-um-fogão-indução-compacto-ideal-12-11" target="_blank" rel="noopener">Como adaptar sua cozinha pequena com um fogão indução compacto ideal</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    Como Associado da Amazon, recebo por compras qualificadas. Os preços e a disponibilidade podem variar nas lojas parceiras.
+  </footer>
+
+  <script>
+    (function() {
+      const input = document.getElementById('busca');
+      const btnLimpar = document.getElementById('btnLimpar');
+      const verTodos = document.getElementById('verTodos');
+      const contador = document.getElementById('contador');
+      const cards = Array.from(document.querySelectorAll('.prod-card'));
+
+      function norm(s) {
+        return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+      }
+
+      function filtrar(termoRaw) {
+        const q = norm(termoRaw).replace(/^#/, '');
+        const isNum = /^\d{1,3}$/.test(q);
+        const qPad = isNum ? q.padStart(3, '0') : q;
+        let visiveis = 0;
+
+        cards.forEach(card => {
+          const cod = card.getAttribute('data-cod') || '';
+          const txt = norm(card.getAttribute('data-search') || '');
+          const match = !q ? true : (isNum ? cod === qPad : txt.includes(q));
+          card.style.display = match ? 'flex' : 'none';
+          card.classList.toggle('destaque', Boolean(q) && match && isNum);
+          if (match) visiveis++;
+        });
+
+        btnLimpar.style.display = q ? 'inline-block' : 'none';
+        verTodos.style.display = q ? 'inline-block' : 'none';
+        contador.textContent = q
+          ? (visiveis === 1 ? '1 produto encontrado' : visiveis + ' produtos encontrados')
+          : 'Mostrando todos os ' + cards.length + ' produtos';
+      }
+
+      input.addEventListener('input', () => filtrar(input.value));
+      function resetar() {
+        input.value = '';
+        filtrar('');
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', window.location.pathname);
+        }
+      }
+      btnLimpar.addEventListener('click', resetar);
+      verTodos.addEventListener('click', resetar);
+
+      const params = new URLSearchParams(window.location.search);
+      const qInicial = params.get('q') || window.location.hash.replace('#', '');
+      if (qInicial) {
+        input.value = qInicial;
+        filtrar(qInicial);
+      }
+    })();
+  </script>
 </body>
 </html>
