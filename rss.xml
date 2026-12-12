@@ -6,6 +6,14 @@
     <atom:link href="https://osqueridinhosoficial-rgb.github.io/os-queridinhos/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Novos achadinhos testados em vídeo do canal Os Queridinhos.</description>
     <language>pt-BR</language>
-
+    <item>
+      <title>Varal Retrátil de Parede para Apartamento (#037)</title>
+      <link>https://osqueridinhosoficial-rgb.github.io/os-queridinhos/p/037.html</link>
+      <guid isPermaLink="true">https://osqueridinhosoficial-rgb.github.io/os-queridinhos/p/037.html</guid>
+      <pubDate>Sat, 12 Dec 2026 18:33:23 +0000</pubDate>
+      <description>Varal Retrátil de Parede para Apartamento (#037) — Achadinho de Limpeza &amp; Lavanderia do canal Os Queridinhos. Falta de espaço físico para varais fixos tradicionais, permitindo secar roupas sem ocupar área útil do cômodo quando não utilizado Veja o vídeo e o link direto.</description>
+      <enclosure url="https://osqueridinhosoficial-rgb.github.io/os-queridinhos/pins/037.jpg" length="132179" type="image/jpeg"/>
+      <media:content url="https://osqueridinhosoficial-rgb.github.io/os-queridinhos/pins/037.jpg" medium="image"/>
+    </item>
   </channel>
 </rss>
