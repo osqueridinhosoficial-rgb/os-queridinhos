@@ -138,6 +138,26 @@
       box-shadow: 0 6px 20px rgba(247, 178, 25, 0.22);
     }
     .btn-buy:hover { background: var(--brand-hover); transform: translateY(-1px); }
+    .cta-trust {
+      text-align: center; font-size: 0.78rem; color: #94a3b8;
+      margin-top: -2px; line-height: 1.4;
+    }
+    .cta-trust b { color: #4ade80; font-weight: 700; }
+    .sticky-cta {
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+      background: rgba(14, 22, 41, 0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border); padding: 10px 14px;
+      align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .sticky-info { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+    .sticky-cod { font-size: 0.7rem; font-weight: 800; color: var(--brand); letter-spacing: 0.03em; }
+    .sticky-tit { font-size: 0.8rem; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sticky-btn {
+      flex-shrink: 0; background: var(--brand); color: var(--brand-ink);
+      text-decoration: none; font-weight: 800; font-size: 0.84rem;
+      padding: 10px 14px; border-radius: 10px; white-space: nowrap;
+    }
     .cta-sec-row { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn-sec {
       flex: 1; min-width: 140px; text-align: center;
@@ -176,10 +196,12 @@
     footer a { color: var(--brand); text-decoration: none; font-weight: 600; }
     footer a:hover { text-decoration: underline; }
     @media (max-width: 740px) {
+      body { padding-bottom: 84px; }
       .hero { grid-template-columns: 1fr; padding: 18px; gap: 18px; }
       .hero-media { height: 270px; }
       .hero-media .thumb-fg { width: 195px; }
       .rel-grid { grid-template-columns: 1fr; }
+      .sticky-cta { display: flex; }
     }
   </style>
 </head>
@@ -214,10 +236,12 @@
       </div>
       <h1>Ar Condicionado Portátil Hisense com Wi-Fi 12.000 BTUs Frio Evaporação Automática AP-12CWBRNPS01 – 127V</h1>
       <ul class="detalhes">
-        <li><strong>Para que serve:</strong> Mais praticidade e organização na rotina de casa e cozinha</li>
+        <li><strong>Curadoria:</strong> Selecionado entre os destaques de Eletro &amp; Portáteis do canal Os Queridinhos.</li>
+        <li><strong>Compra segura:</strong> Link oficial conferido em estoque no Brasil direto na Amazon.</li>
       </ul>
       <div class="cta-stack">
-        <a class="btn-buy" href="https://link.amazon/B075BbnGd" target="_blank" rel="nofollow sponsored noopener">Ver oferta na Amazon &rarr;</a>
+        <a class="btn-buy" href="https://link.amazon/B075BbnGd" target="_blank" rel="nofollow sponsored noopener">Conferir pre&ccedil;o de hoje na Amazon &rarr;</a>
+        <div class="cta-trust"><b>&#10003;</b> Link oficial verificado &bull; Compra segura direto na Amazon</div>
         <div class="cta-sec-row">
           <a class="btn-sec" href="https://www.youtube.com/shorts/VSOz-iEsnZM" target="_blank" rel="noopener">&#9654; Assistir vídeo</a>
           
@@ -243,5 +267,9 @@
     </div>
     <div>Como Associado da Amazon, recebo por compras qualificadas. Tamb&eacute;m participamos do Programa de Afiliados do Mercado Livre. Os pre&ccedil;os e a disponibilidade podem variar nas lojas parceiras.</div>
   </footer>
+  <div class="sticky-cta">
+    <div class="sticky-info"><span class="sticky-cod">#076</span><span class="sticky-tit">Ar Condicionado Portátil Hisense com…</span></div>
+    <a class="sticky-btn" href="https://link.amazon/B075BbnGd" target="_blank" rel="nofollow sponsored noopener">Ver pre&ccedil;o &rarr;</a>
+  </div>
 </body>
 </html>
